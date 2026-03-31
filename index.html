@@ -1,0 +1,914 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Haus of Lashes | NYC Lash Artist · Educator · Supplier</title>
+  <meta name="description" content="Haus of Lashes — NYC lash artist, educator, and supplier. Mink lash extensions, 1:1 training academy, and professional lash supplies. Based in the Bronx, NY." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --gold:      #C9A050;
+      --gold-lt:   #E0BE70;
+      --gold-glow: rgba(201,160,80,0.15);
+      --black:     #0A0808;
+      --dark:      #121010;
+      --charcoal:  #1A1818;
+      --rich:      #222020;
+      --white:     #FFFFFF;
+      --mid:       #8A8080;
+      --light:     #C0B8B0;
+      --blush:     #E8D0C8;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--black);
+      color: var(--white);
+      font-size: 16px;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Grain */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.02;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+      background-size: 256px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,8,8,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(201,160,80,0.08);
+    }
+
+    .nav-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.4rem;
+      font-weight: 300;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+    }
+
+    .nav-logo em { color: var(--gold); font-style: normal; font-weight: 600; }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-size: 0.7rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--mid);
+      text-decoration: none;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--gold); }
+
+    .nav-cta {
+      background: transparent !important;
+      border: 1px solid var(--gold) !important;
+      color: var(--gold) !important;
+      padding: 0.5rem 1.5rem;
+      border-radius: 0;
+      font-weight: 500 !important;
+      transition: background 0.3s, color 0.3s !important;
+    }
+
+    .nav-cta:hover { background: var(--gold) !important; color: var(--black) !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      padding: 120px 5% 80px;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=1600&h=1000&fit=crop') center/cover no-repeat;
+      filter: brightness(0.12) saturate(0.3);
+    }
+
+    .hero-gradient {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse at 50% 30%, rgba(201,160,80,0.06) 0%, transparent 55%),
+        linear-gradient(180deg, rgba(10,8,8,0.6) 0%, transparent 30%, transparent 70%, var(--black) 100%);
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      max-width: 600px;
+    }
+
+    .hero-line {
+      width: 1px; height: 50px;
+      background: linear-gradient(180deg, transparent, var(--gold), transparent);
+      margin: 0 auto 2rem;
+    }
+
+    .hero h1 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(3rem, 8vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.0;
+      color: var(--white);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero h1 em {
+      display: block;
+      font-style: italic;
+      color: var(--gold);
+      font-weight: 400;
+      letter-spacing: 0.04em;
+      text-transform: none;
+    }
+
+    .hero-sub {
+      font-size: 0.72rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--mid);
+      margin-bottom: 2.5rem;
+      font-weight: 500;
+    }
+
+    .hero-desc {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.5);
+      max-width: 420px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.85;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn-gold {
+      display: inline-block;
+      background: var(--gold);
+      color: var(--black);
+      padding: 0.9rem 2.5rem;
+      border: none;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: box-shadow 0.3s;
+    }
+
+    .btn-gold:hover { box-shadow: 0 0 30px var(--gold-glow); }
+
+    .btn-ghost {
+      display: inline-block;
+      border: 1px solid rgba(255,255,255,0.15);
+      color: var(--white);
+      padding: 0.9rem 2.5rem;
+      text-decoration: none;
+      font-size: 0.72rem;
+      font-weight: 400;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+
+    /* ── PILLARS ── */
+    .pillars {
+      background: var(--dark);
+      padding: 0;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .pillar {
+      padding: 4rem 3rem;
+      text-align: center;
+      border-right: 1px solid rgba(255,255,255,0.04);
+      transition: background 0.3s;
+      position: relative;
+    }
+
+    .pillar:last-child { border-right: none; }
+    .pillar:hover { background: rgba(201,160,80,0.03); }
+
+    .pillar::before {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 50%; transform: translateX(-50%);
+      width: 0; height: 2px;
+      background: var(--gold);
+      transition: width 0.4s;
+    }
+
+    .pillar:hover::before { width: 60%; }
+
+    .pillar-icon {
+      font-size: 2.5rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .pillar-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.5rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.06em;
+      margin-bottom: 0.5rem;
+    }
+
+    .pillar-desc {
+      font-size: 0.82rem;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 260px;
+      margin: 0 auto;
+    }
+
+    /* ── SECTIONS ── */
+    section { padding: 7rem 5%; }
+
+    .label {
+      font-size: 0.62rem;
+      letter-spacing: 0.35em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 0.85rem;
+    }
+
+    .heading {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      font-weight: 300;
+      line-height: 1.15;
+      letter-spacing: 0.04em;
+      margin-bottom: 1.25rem;
+    }
+
+    .heading em { font-style: italic; color: var(--gold); }
+
+    .body-text {
+      font-size: 0.92rem;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.9;
+      max-width: 460px;
+    }
+
+    /* ── SERVICES ── */
+    .services {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+
+    .services-img {
+      width: 100%;
+      aspect-ratio: 3/4;
+      background:
+        linear-gradient(160deg, rgba(201,160,80,0.15), rgba(10,8,8,0.2)),
+        url('https://images.pexels.com/photos/3993449/pexels-photo-3993449.jpeg?auto=compress&cs=tinysrgb&w=700&h=900&fit=crop') center/cover no-repeat;
+      position: relative;
+    }
+
+    .services-img::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border: 1px solid rgba(201,160,80,0.15);
+    }
+
+    .services-list {
+      margin-top: 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .service-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.1rem 0;
+      border-bottom: 1px solid rgba(255,255,255,0.04);
+    }
+
+    .service-row:last-child { border-bottom: none; }
+
+    .service-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.1rem;
+      font-weight: 400;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .service-detail {
+      font-size: 0.72rem;
+      color: var(--mid);
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    /* ── ACADEMY ── */
+    .academy {
+      background: var(--charcoal);
+      text-align: center;
+      position: relative;
+    }
+
+    .academy::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse at 50% 30%, var(--gold-glow), transparent 55%);
+    }
+
+    .academy > * { position: relative; z-index: 1; }
+
+    .academy-features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2rem;
+      max-width: 900px;
+      margin: 3rem auto 3rem;
+    }
+
+    .academy-feature {
+      padding: 2rem;
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: border-color 0.3s;
+    }
+
+    .academy-feature:hover { border-color: rgba(201,160,80,0.25); }
+
+    .academy-feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+
+    .academy-feature-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.15rem;
+      color: var(--white);
+      margin-bottom: 0.4rem;
+      letter-spacing: 0.04em;
+    }
+
+    .academy-feature-desc {
+      font-size: 0.78rem;
+      color: var(--mid);
+      font-weight: 300;
+      line-height: 1.7;
+    }
+
+    /* ── SHOP ── */
+    .shop {
+      background: var(--black);
+    }
+
+    .shop-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      margin-bottom: 3rem;
+    }
+
+    .shop-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1.5rem;
+    }
+
+    .shop-card {
+      background: var(--dark);
+      border: 1px solid rgba(255,255,255,0.04);
+      transition: border-color 0.3s;
+    }
+
+    .shop-card:hover { border-color: rgba(201,160,80,0.25); }
+
+    .shop-card-img {
+      width: 100%;
+      aspect-ratio: 1;
+      background: linear-gradient(135deg, var(--charcoal), var(--rich));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.5rem;
+      opacity: 0.3;
+    }
+
+    .shop-card-body { padding: 1.25rem; }
+
+    .shop-card-name {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1rem;
+      color: var(--white);
+      letter-spacing: 0.04em;
+      margin-bottom: 0.25rem;
+    }
+
+    .shop-card-cat {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--mid);
+    }
+
+    /* ── CTA ── */
+    .cta-section {
+      background: var(--charcoal);
+      text-align: center;
+      padding: 8rem 5%;
+      position: relative;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0.2;
+    }
+
+    .cta-section > * { position: relative; z-index: 1; }
+
+    .cta-sub {
+      font-size: 0.95rem;
+      color: var(--mid);
+      max-width: 400px;
+      margin: 0 auto 3rem;
+      font-weight: 300;
+      line-height: 1.8;
+    }
+
+    /* ── CONTACT ── */
+    .contact {
+      background: var(--black);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    .contact-info { margin-top: 1.5rem; }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      font-size: 0.9rem;
+    }
+
+    .contact-icon {
+      width: 40px; height: 40px;
+      border: 1px solid rgba(201,160,80,0.15);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .contact-item a { color: var(--gold); text-decoration: none; font-weight: 400; }
+    .contact-item a:hover { text-decoration: underline; }
+
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0.75rem; }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.95rem 1.1rem;
+      background: transparent;
+      border: 1px solid rgba(255,255,255,0.08);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      color: var(--white);
+      outline: none;
+      transition: border-color 0.3s;
+    }
+
+    input::placeholder, textarea::placeholder { color: var(--mid); }
+    input:focus, textarea:focus, select:focus { border-color: var(--gold); }
+    select { color: var(--mid); }
+    select option { background: var(--charcoal); color: var(--white); }
+    textarea { resize: vertical; min-height: 100px; }
+
+    .submit-btn {
+      background: var(--gold);
+      color: var(--black);
+      border: none;
+      padding: 1rem 2rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: box-shadow 0.3s;
+      width: 100%;
+    }
+
+    .submit-btn:hover { box-shadow: 0 0 25px var(--gold-glow); }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--black);
+      border-top: 1px solid rgba(255,255,255,0.03);
+      padding: 3rem 5%;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1fr;
+      gap: 3rem;
+    }
+
+    .footer-logo {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.2rem;
+      font-weight: 300;
+      color: var(--white);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+
+    .footer-logo em { color: var(--gold); font-style: normal; font-weight: 500; }
+
+    .footer-desc {
+      font-size: 0.78rem;
+      color: rgba(255,255,255,0.2);
+      line-height: 1.7;
+      max-width: 260px;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .fsoc {
+      width: 34px; height: 34px;
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--mid);
+      text-decoration: none;
+      font-size: 0.75rem;
+      transition: border-color 0.3s, color 0.3s;
+    }
+
+    .fsoc:hover { border-color: var(--gold); color: var(--gold); }
+
+    .footer-col h4 {
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+
+    .footer-col ul { list-style: none; }
+    .footer-col li { margin-bottom: 0.5rem; }
+    .footer-col a { font-size: 0.78rem; color: rgba(255,255,255,0.25); text-decoration: none; transition: color 0.3s; }
+    .footer-col a:hover { color: var(--white); }
+
+    .footer-bottom {
+      background: #060505;
+      padding: 1.25rem 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.68rem;
+      color: rgba(255,255,255,0.12);
+    }
+
+    .footer-bottom a { color: var(--gold); text-decoration: none; }
+
+    /* ── MOBILE ── */
+    @media (max-width: 960px) {
+      .pillars { grid-template-columns: 1fr; }
+      .pillar { border-right: none; border-bottom: 1px solid rgba(255,255,255,0.04); }
+      .services { grid-template-columns: 1fr; gap: 3rem; }
+      .academy-features { grid-template-columns: 1fr; }
+      .shop-grid { grid-template-columns: 1fr 1fr; }
+      .contact { grid-template-columns: 1fr; gap: 3rem; }
+      footer { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 5rem 4%; }
+      .shop-grid { grid-template-columns: 1fr; }
+      footer { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <a href="#" class="nav-logo"><em>Haus</em> of Lashes</a>
+    <ul class="nav-links">
+      <li><a href="#services">Services</a></li>
+      <li><a href="#academy">Academy</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+      <li><a href="#services" class="nav-cta">Book Now</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-gradient"></div>
+    <div class="hero-inner">
+      <div class="hero-line"></div>
+      <h1>HAUS OF<br /><em>Lashes</em></h1>
+      <p class="hero-sub">NYC Lash Artist &middot; Educator &middot; Supplier</p>
+      <p class="hero-desc">Luxury mink lash extensions, professional 1:1 training, and premium lash supplies — all from the heart of the Bronx, New York.</p>
+      <div class="hero-actions">
+        <a href="#services" class="btn-gold">Book an Appointment</a>
+        <a href="#shop" class="btn-ghost">Shop Supplies</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILLARS -->
+  <div class="pillars">
+    <div class="pillar">
+      <div class="pillar-icon">✨</div>
+      <div class="pillar-name">Lash Artistry</div>
+      <div class="pillar-desc">Custom mink lash extensions tailored to your eye shape and style. Every set is a work of art.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">🎓</div>
+      <div class="pillar-name">The Academy</div>
+      <div class="pillar-desc">1:1 lash training for aspiring artists. Learn from an experienced NYC artist in a hands-on setting.</div>
+    </div>
+    <div class="pillar">
+      <div class="pillar-icon">💎</div>
+      <div class="pillar-name">Pro Supplies</div>
+      <div class="pillar-desc">Professional-grade adhesives, lash trays, tweezers, and essentials — shipped direct to your studio.</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section class="services" id="services">
+    <div class="services-img"></div>
+    <div>
+      <p class="label">Services</p>
+      <h2 class="heading">Lash & Brow<br /><em>Artistry</em></h2>
+      <p class="body-text">Every set is customized to your features. From natural classics to dramatic volume — handcrafted with precision in the Bronx, NYC.</p>
+      <div class="services-list">
+        <div class="service-row">
+          <div class="service-name">Classic Full Set</div>
+          <div class="service-detail">Natural Enhancement</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Hybrid Full Set</div>
+          <div class="service-detail">Texture + Volume</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Volume Full Set</div>
+          <div class="service-detail">Full Glamour</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Mega Volume</div>
+          <div class="service-detail">Maximum Drama</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Lash Fill</div>
+          <div class="service-detail">2–3 Week Maintenance</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Brow Lamination</div>
+          <div class="service-detail">Fluffy & Defined</div>
+        </div>
+        <div class="service-row">
+          <div class="service-name">Lash Removal</div>
+          <div class="service-detail">Safe & Gentle</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ACADEMY -->
+  <section class="academy" id="academy">
+    <p class="label">The Lash Academy</p>
+    <h2 class="heading">Learn From<br /><em>an Artist.</em></h2>
+    <p class="body-text" style="margin:0 auto;">1:1 private training designed for beginners and intermediate lash artists. Leave with the skills, confidence, and certification to build your own lash business.</p>
+    <div class="academy-features">
+      <div class="academy-feature">
+        <div class="academy-feature-icon">👁️</div>
+        <div class="academy-feature-name">Hands-On Training</div>
+        <div class="academy-feature-desc">Work on live models from day one. No watching videos — you learn by doing.</div>
+      </div>
+      <div class="academy-feature">
+        <div class="academy-feature-icon">📋</div>
+        <div class="academy-feature-name">Full Curriculum</div>
+        <div class="academy-feature-desc">Eye mapping, isolation, fan-making, styling, safety, sanitation, and business fundamentals.</div>
+      </div>
+      <div class="academy-feature">
+        <div class="academy-feature-icon">📜</div>
+        <div class="academy-feature-name">Certification</div>
+        <div class="academy-feature-desc">Leave certified and ready to book your own clients. Kit included with enrollment.</div>
+      </div>
+    </div>
+    <a href="#contact" class="btn-gold">Inquire About Training</a>
+  </section>
+
+  <!-- SHOP -->
+  <section class="shop" id="shop">
+    <div class="shop-header">
+      <div>
+        <p class="label">Shop</p>
+        <h2 class="heading">Pro Supplies</h2>
+      </div>
+      <a href="https://hausoflashesnyc.com/" target="_blank" class="btn-ghost" style="padding:0.6rem 1.5rem;">Visit Full Shop</a>
+    </div>
+    <div class="shop-grid">
+      <div class="shop-card">
+        <div class="shop-card-img">💧</div>
+        <div class="shop-card-body">
+          <div class="shop-card-name">Adhesives & Retention</div>
+          <div class="shop-card-cat">Professional Grade</div>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-card-img">🖤</div>
+        <div class="shop-card-body">
+          <div class="shop-card-name">Velvet Luxe Lash Trays</div>
+          <div class="shop-card-cat">Mink Extensions</div>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-card-img">✂️</div>
+        <div class="shop-card-body">
+          <div class="shop-card-name">Professional Tweezers</div>
+          <div class="shop-card-cat">Precision Tools</div>
+        </div>
+      </div>
+      <div class="shop-card">
+        <div class="shop-card-img">🧴</div>
+        <div class="shop-card-body">
+          <div class="shop-card-name">Aftercare & Essentials</div>
+          <div class="shop-card-cat">Client Care</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="cta-section">
+    <div class="hero-line" style="margin-bottom:2rem;"></div>
+    <p class="label">Ready?</p>
+    <h2 class="heading">Book. Learn.<br /><em>Elevate.</em></h2>
+    <p class="cta-sub">Whether you're booking lashes, enrolling in the academy, or stocking your studio — Haus of Lashes is here for you.</p>
+    <div style="display:flex; gap:1.5rem; justify-content:center; flex-wrap:wrap;">
+      <a href="#contact" class="btn-gold">Get in Touch</a>
+      <a href="https://www.instagram.com/_hausoflashes/" target="_blank" class="btn-ghost">Follow @_hausoflashes</a>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact" id="contact">
+    <div>
+      <p class="label">Contact</p>
+      <h2 class="heading">Book, Inquire,<br /><em>Connect.</em></h2>
+      <p class="body-text">DM on Instagram, email, or fill out the form. Whether it's a booking, a training inquiry, or a wholesale question — I'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-item">
+          <div class="contact-icon">📍</div>
+          <span style="color:var(--light);">Bronx, New York</span>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📧</div>
+          <a href="mailto:hausoflashes@yahoo.com">hausoflashes@yahoo.com</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">📸</div>
+          <a href="https://www.instagram.com/_hausoflashes/" target="_blank">@_hausoflashes</a>
+        </div>
+        <div class="contact-item">
+          <div class="contact-icon">🛒</div>
+          <a href="https://hausoflashesnyc.com/" target="_blank">hausoflashesnyc.com</a>
+        </div>
+      </div>
+    </div>
+    <div>
+      <form class="contact-form" onsubmit="return false;">
+        <div class="form-row">
+          <input type="text" placeholder="First Name" />
+          <input type="text" placeholder="Last Name" />
+        </div>
+        <input type="email" placeholder="Email" />
+        <input type="tel" placeholder="Phone" />
+        <select>
+          <option value="" disabled selected>What are you inquiring about?</option>
+          <option>Book Lash Appointment</option>
+          <option>Book Brow Appointment</option>
+          <option>Lash Academy Training</option>
+          <option>Wholesale / Product Inquiry</option>
+          <option>Collaboration</option>
+          <option>General Question</option>
+        </select>
+        <textarea placeholder="Tell me more about what you're looking for..."></textarea>
+        <button type="submit" class="submit-btn">Send Inquiry</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div>
+      <div class="footer-logo"><em>Haus</em> of Lashes</div>
+      <p class="footer-desc">NYC lash artist, educator, and supplier. Luxury mink extensions, 1:1 training academy, and professional lash supplies. Based in the Bronx, New York.</p>
+      <div class="footer-social">
+        <a href="https://www.instagram.com/_hausoflashes/" target="_blank" class="fsoc">ig</a>
+        <a href="https://www.facebook.com/hausoflashesnyc/" target="_blank" class="fsoc">fb</a>
+      </div>
+    </div>
+    <div class="footer-col">
+      <h4>Haus</h4>
+      <ul>
+        <li><a href="#services">Lash Services</a></li>
+        <li><a href="#services">Brow Services</a></li>
+        <li><a href="#academy">The Academy</a></li>
+        <li><a href="#shop">Shop Supplies</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Connect</h4>
+      <ul>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="mailto:hausoflashes@yahoo.com">Email</a></li>
+        <li><a href="https://www.instagram.com/_hausoflashes/" target="_blank">Instagram</a></li>
+        <li><a href="https://hausoflashesnyc.com/" target="_blank">Online Shop</a></li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <span>&copy; 2026 Haus of Lashes &middot; Bronx, New York</span>
+    <a href="https://www.instagram.com/_hausoflashes/" target="_blank">@_hausoflashes</a>
+  </div>
+
+</body>
+</html>
